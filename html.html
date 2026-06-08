@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conectando com o Mundo</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css.css">
+ 
+</head>
+<body>
+<div class="container">
+ 
+  <header>
+    <p class="header-tag">Programação Front-end — Workshop de APIs</p>
+    <h1>Conectando com<br>o <span>Mundo</span></h1>
+    <p class="subtitle">Fetch API · Async/Await · JSON · ViaCEP · JSONPlaceholder</p>
+  </header>
+ 
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('cep')">Buscador de CEP</button>
+    <button class="tab" onclick="switchTab('posts')">Mural de Posts</button>
+  </div>
+ 
+  <div id="panel-cep" class="panel active">
+    <p class="section-title">Buscar endereço pelo CEP</p>
+    <p class="section-desc">
+      Digite um CEP de 8 dígitos. A aplicação usa a API pública <strong>ViaCEP</strong> para buscar
+      os dados de endereço de forma assíncrona, sem recarregar a página.
+    </p>
+ 
+    <div class="api-pill">
+      <span class="api-dot"></span>
+      viacep.com.br/ws/{cep}/json/
+    </div>
+ 
+    <div class="input-group">
+      <input type="text" id="cep" placeholder="Ex: 01310100" maxlength="8"
+        oninput="this.value=this.value.replace(/\D/g,'')"
+        onkeydown="if(event.key==='Enter') buscarCEP()">
+      <button onclick="buscarCEP()">Buscar</button>
+    </div>
+ 
+    <div class="loading" id="cep-loading">
+      <div class="spinner"></div>
+      <span>Consultando ViaCEP...</span>
+    </div>
+ 
+    <div class="error-box" id="cep-error"></div>
+ 
+    <div class="result-block" id="cep-result">
+      <div class="card">
+        <div class="card-grid">
+          <div>
+            <div class="card-label">Logradouro</div>
+            <div class="card-value" id="logradouro">—</div>
+          </div>
+          <div>
+            <div class="card-label">Bairro</div>
+            <div class="card-value" id="bairro">—</div>
+          </div>
+          <div>
+            <div class="card-label">Cidade</div>
+            <div class="card-value" id="cidade">—</div>
+          </div>
+          <div>
+            <div class="card-label">Estado (UF)</div>
+            <div class="card-value" id="estado">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <div id="panel-posts" class="panel">
+    <p class="section-title">Mural de posts fictícios</p>
+    <p class="section-desc">
+      Clique no botão para carregar um post aleatório da API <strong>JSONPlaceholder</strong>.
+      Ela simula um servidor real com posts, usuários e comentários — perfeita para praticar.
+    </p>
+ 
+    <div class="api-pill">
+      <span class="api-dot" style="background:var(--accent2)"></span>
+      jsonplaceholder.typicode.com/posts/{id}
+    </div>
+ 
+    <button class="secondary" onclick="carregarPost()" style="width:100%;margin-bottom:1rem">
+      Carregar Post Aleatório ↻
+    </button>
+ 
+    <div class="loading" id="post-loading">
+      <div class="spinner" style="border-top-color:var(--accent2)"></div>
+      <span>Buscando post na API...</span>
+    </div>
+ 
+    <div class="error-box" id="post-error"></div>
+ 
+    <div class="result-block" id="post-result">
+      <div class="card">
+        <div class="post-number" id="post-numero"></div>
+        <div class="post-title" id="post-title"></div>
+        <div class="post-body" id="post-body"></div>
+      </div>
+      <div class="post-counter" id="post-counter"></div>
+    </div>
+  </div>
+ 
+  <footer>
+    <span>Unidade Curricular: Programação Front-end</span>
+    <span>Fetch API · Promises · Async/Await</span>
+  </footer>
+ 
+</div>
+ 
+<script src="js.js"></script>
+</body>
+</html>
